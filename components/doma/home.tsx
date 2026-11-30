@@ -61,7 +61,7 @@ function Hero() {
         </div>
 
         <div className="relative min-h-[400px] overflow-hidden bg-[#d6d1c6] sm:min-h-[520px] lg:min-h-full">
-          <Image src="/images/doma-hero-redesign.png" alt="Casa contemporánea y luminosa rodeada de vegetación del sur de Chile" fill priority sizes="(max-width: 1023px) 100vw, 52vw" className="object-cover" />
+          <Image src="/images/doma-hero-3d.png" alt="Visualización arquitectónica 3D de una casa contemporánea integrada al paisaje del Biobío" fill priority sizes="(max-width: 1023px) 100vw, 52vw" className="object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#162720]/55 via-transparent to-[#162720]/5" />
           <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 sm:bottom-8 sm:left-8 sm:right-8">
             <div className="max-w-xs text-white"><p className="text-[10px] uppercase tracking-[.2em] text-white/70">Una sola operación</p><p className="mt-2 font-display text-xl leading-tight sm:text-2xl">Cuidado, gestión y respaldo.</p></div>
