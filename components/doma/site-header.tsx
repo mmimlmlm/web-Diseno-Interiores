@@ -7,7 +7,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react'
 const links = [
   ['Servicios', '#servicios'],
   ['Cómo funciona', '#proceso'],
-  ['Nuestro equipo', '#respaldo'],
+  ['Respaldo técnico', '#respaldo'],
   ['Puesta en valor', '#puesta-en-valor'],
   ['Contacto', '#contacto'],
 ]
@@ -24,7 +24,7 @@ export function SiteHeader() {
           </span>
           <span className="leading-none">
             <span className="block font-display text-[20px] font-semibold tracking-[.24em]">DOMA</span>
-            <span className="mt-1 block text-[8px] font-medium uppercase tracking-[.2em] text-[#7c8075]">Gestión inmobiliaria</span>
+            <span className="mt-1 block text-[8px] font-medium uppercase tracking-[.2em] text-[#7c8075]">Constructora · Gestión</span>
           </span>
         </a>
 

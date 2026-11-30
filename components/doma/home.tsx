@@ -10,24 +10,24 @@ const serviceCards = [
   {
     number: '01',
     title: 'Compra y venta',
-    description: 'Decisiones bien acompañadas: evaluamos oportunidades, preparamos tu propiedad y conectamos con las personas adecuadas.',
-    detail: 'Asesoría de principio a fin',
+    description: 'Acompañamos la búsqueda o venta y preparamos el inmueble para tomar decisiones con una estrategia clara.',
+    detail: 'Acompañamiento inmobiliario',
     image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85',
     alt: 'Interior luminoso de una propiedad residencial',
   },
   {
     number: '02',
     title: 'Arriendo tradicional',
-    description: 'Encontramos y evaluamos arrendatarios, preparamos contratos y hacemos seguimiento para una renta ordenada.',
-    detail: 'Renta estable, gestión cercana',
+    description: 'Aplicamos filtro riguroso de arrendatarios, preparamos contratos, gestionamos cobros puntuales y entregamos liquidaciones transparentes.',
+    detail: 'Administración de largo plazo',
     image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85',
     alt: 'Sala de estar acogedora, preparada para habitar',
   },
   {
     number: '03',
     title: 'Renta corta',
-    description: 'Acondicionamos, gestionamos reservas y atendemos a los huéspedes. Tú recibes una operación cuidada y transparente.',
-    detail: 'De la reserva a la mantención',
+    description: 'Acondicionamos el espacio, gestionamos reservas en Airbnb y Booking, atendemos huéspedes y coordinamos la limpieza.',
+    detail: 'Alojamiento temporal',
     image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85',
     alt: 'Espacio residencial preparado para recibir huéspedes',
   },
@@ -35,14 +35,14 @@ const serviceCards = [
 
 const workflow = [
   { number: '01', title: 'Conocemos tu propiedad', text: 'Conversamos sobre el inmueble, su estado y lo que quieres conseguir.' },
-  { number: '02', title: 'Definimos una estrategia', text: 'Te recomendamos compra, venta o la modalidad de arriendo que mejor calza.' },
-  { number: '03', title: 'Nos hacemos cargo', text: 'Coordinamos la operación, el cuidado y las mejoras con nuestro equipo.' },
+  { number: '02', title: 'Definimos una estrategia', text: 'Comparamos compra, venta, arriendo tradicional o renta corta según tu objetivo.' },
+  { number: '03', title: 'Gestionamos y cuidamos', text: 'Coordinamos reservas o arrendatarios, cobros, liquidaciones y mantención.' },
 ]
 
 const capabilities = [
-  { title: 'Construcción y remodelación', text: 'Mejoras y reparaciones coordinadas con respaldo técnico propio.', icon: Wrench },
+  { title: 'Construcción y remodelación', text: 'Mejoras y reparaciones con respaldo técnico de nuestro propio equipo.', icon: Wrench },
   { title: 'Interiorismo y paisajismo', text: 'Acondicionamos los espacios para elevar su atractivo y potencial.', icon: KeyRound },
-  { title: 'Mantención y seguridad', text: 'Cuidado preventivo y soluciones para proteger el inmueble.', icon: ShieldCheck },
+  { title: 'Cámaras y seguridad', text: 'Cuidado preventivo y soluciones para proteger el inmueble.', icon: ShieldCheck },
 ]
 
 function Hero() {
@@ -51,24 +51,33 @@ function Hero() {
       <Image src="/images/doma-hero-living.png" alt="Visualización arquitectónica 3D de una casa contemporánea, luminosa y rodeada de vegetación nativa del Biobío" fill priority sizes="100vw" className="object-cover object-[58%_center]" />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#10231e]/95 via-[#10231e]/45 to-[#10231e]/10" />
       <div className="relative mx-auto flex min-h-[calc(100svh-76px)] max-w-[1600px] flex-col justify-between px-5 pb-8 pt-7 sm:px-8 sm:pb-12 sm:pt-9 lg:px-14 lg:pb-16 lg:pt-12">
-        <div className="flex items-center justify-between gap-3">
-          <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#10231e]/25 px-3.5 py-2 text-[9px] font-semibold uppercase tracking-[.17em] text-white/90 backdrop-blur-md sm:text-[10px]">
-            <MapPin size={12} className="text-[#e5bd8e]" /> Concepción · Región del Biobío
-          </p>
-          <span className="hidden text-[9px] font-medium uppercase tracking-[.2em] text-white/70 sm:block">Gestión inmobiliaria integral</span>
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex min-w-0 flex-col items-start gap-2">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#10231e]/25 px-3.5 py-2 text-[9px] font-semibold uppercase tracking-[.17em] text-white/90 backdrop-blur-md sm:text-[10px]">
+              <MapPin size={12} className="text-[#e5bd8e]" /> Concepción · Región del Biobío
+            </p>
+            <span className="rounded-full border border-white/20 bg-[#10231e]/35 px-2.5 py-1 text-[8px] font-medium uppercase tracking-[.12em] text-white/85 backdrop-blur-md sm:hidden">Visualización 3D · imagen referencial</span>
+          </div>
+          <div className="hidden flex-col items-end gap-1 text-right sm:flex">
+            <span className="text-[9px] font-medium uppercase tracking-[.2em] text-white/80">Constructora DOMA · gestión inmobiliaria</span>
+            <span className="text-[8px] font-medium uppercase tracking-[.16em] text-white/75">Visualización 3D · imagen referencial</span>
+          </div>
         </div>
 
         <div className="max-w-5xl pb-1 sm:pb-2">
-          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[.22em] text-[#e5bd8e] sm:mb-5 sm:text-[11px]">Tu propiedad merece más que administración</p>
+          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[.22em] text-[#e5bd8e] sm:mb-5 sm:text-[11px]">Inversión inmobiliaria · Concepción y Biobío</p>
           <h1 className="max-w-5xl font-display text-[clamp(3rem,8.5vw,7.6rem)] font-medium leading-[.9] tracking-[-.07em] text-white">
-            Tu propiedad,
-            <span className="mt-1 block font-normal italic text-[#e5bd8e]">en buenas manos.</span>
+            Más valor para tu inversión.
+            <span className="mt-2 block font-normal italic text-[#e5bd8e]">Un equipo que la cuida.</span>
           </h1>
           <div className="mt-5 flex flex-col gap-5 sm:mt-7 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-            <p className="max-w-[430px] text-[13px] leading-6 text-white/85 sm:text-[15px] sm:leading-7">Compra, arriendo y cuidado del inmueble, con un equipo local que se hace cargo de todo.</p>
+            <div className="max-w-[470px]">
+              <p className="text-[13px] leading-6 text-white/90 sm:text-[15px] sm:leading-7">Compra, venta, arriendo tradicional y renta corta, con respaldo de nuestro propio equipo de construcción y remodelación.</p>
+              <a href="tel:+56944544938" className="mt-3 inline-flex min-h-8 items-center gap-2 text-xs font-medium text-white/90 transition-colors hover:text-[#e5bd8e]">Atención directa <span className="text-white/55">·</span> +56 9 4454 4938</a>
+            </div>
             <div className="flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center">
-              <a href={whatsapp} target="_blank" rel="noreferrer" className="group inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full bg-[#f4f1e9] px-6 text-[10px] font-semibold uppercase tracking-[.12em] text-[#1d302b] shadow-[0_8px_30px_rgba(0,0,0,.16)] transition-all hover:-translate-y-0.5 hover:bg-white sm:px-7">Hablemos de tu propiedad <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
-              <a href="#servicios" className="inline-flex min-h-11 items-center justify-center gap-2 text-[10px] font-semibold uppercase tracking-[.14em] text-white/90 transition-colors hover:text-[#e5bd8e]">Explorar servicios <ArrowDownRight size={14} /></a>
+              <a href={whatsapp} target="_blank" rel="noreferrer" className="group inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full bg-[#f4f1e9] px-6 text-[10px] font-semibold uppercase tracking-[.12em] text-[#1d302b] shadow-[0_8px_30px_rgba(0,0,0,.16)] transition-all hover:-translate-y-0.5 hover:bg-white sm:px-7">Conversemos por WhatsApp <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
+              <a href="#servicios" className="inline-flex min-h-11 items-center justify-center gap-2 text-[10px] font-semibold uppercase tracking-[.14em] text-white/90 transition-colors hover:text-[#e5bd8e]">Ver cómo funciona <ArrowDownRight size={14} /></a>
             </div>
           </div>
         </div>
@@ -78,12 +87,13 @@ function Hero() {
 }
 
 function ProofBar() {
-  const proof = ['Atención directa', 'Equipo propio', 'Conocimiento local']
+  const proof = ['Filtro riguroso de arrendatarios', 'Cobros puntuales', 'Liquidaciones transparentes', 'Equipo propio de construcción']
   return (
     <div className="border-y border-[#ded9cf] bg-[#fbfaf6]">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
-        <p className="text-[10px] font-semibold uppercase tracking-[.18em] text-[#7b8076]">Tu inmueble, atendido de verdad</p>
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-5 sm:px-8 lg:px-12">
+        <p className="text-[10px] font-semibold uppercase tracking-[.18em] text-[#7b8076]">Así cuidamos tu inversión</p>
         <div className="flex flex-wrap gap-x-7 gap-y-3">{proof.map((item) => <p key={item} className="flex items-center gap-2 text-xs text-[#35463d]"><Check size={14} className="text-[#bd8958]" />{item}</p>)}</div>
+        <p className="text-[10px] text-[#7b8076]">Imágenes referenciales; no representan proyectos ejecutados por DOMA.</p>
       </div>
     </div>
   )
@@ -95,7 +105,7 @@ function Services() {
       <div className="mx-auto max-w-[1440px]">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8"><p className="mb-5 text-[10px] font-semibold uppercase tracking-[.22em] text-[#d6b78f]">01 / Servicios</p><h2 className="max-w-4xl font-display text-[clamp(2.55rem,5vw,5.1rem)] font-medium leading-[1.02] tracking-[-.055em]">Una propiedad. <span className="font-normal italic text-[#d6b78f]">Más posibilidades.</span></h2></div>
-          <p className="max-w-sm text-sm leading-7 text-[#c1c7bb] lg:col-span-4 lg:justify-self-end">Elige el camino que buscas. Nosotros ponemos la experiencia local y nos encargamos de los detalles.</p>
+          <p className="max-w-sm text-sm leading-7 text-[#c1c7bb] lg:col-span-4 lg:justify-self-end">Compra, venta y dos formas de generar renta: arriendo tradicional o alojamiento temporal en Airbnb y Booking.</p>
         </div>
         <div className="mt-12 grid gap-4 md:mt-16 md:grid-cols-3">
           {serviceCards.map((service) => (
@@ -151,7 +161,7 @@ function InHouseCare() {
         <div className="lg:col-span-5 lg:col-start-8">
           <p className="mb-5 text-[10px] font-semibold uppercase tracking-[.22em] text-[#9b7857]">03 / Nuestro respaldo</p>
           <h2 className="font-display text-[clamp(2.55rem,4.4vw,4.5rem)] leading-[1.03] tracking-[-.055em] text-[#1d302b]">Un equipo que responde, <span className="font-normal italic text-[#8b735b]">en terreno.</span></h2>
-          <p className="mt-6 max-w-lg text-sm leading-7 text-[#626c63]">La gestión no termina al encontrar un arrendatario. Tenemos capacidad para mantener, mejorar y preparar el inmueble desde el mismo equipo.</p>
+          <p className="mt-6 max-w-lg text-sm leading-7 text-[#626c63]">La gestión no termina al encontrar un arrendatario. Nuestro equipo propio de construcción, remodelación, interiorismo y paisajismo puede mantener, mejorar y preparar el inmueble.</p>
           <div className="mt-8 border-t border-[#d0cabe]">
             {capabilities.map(({ title, text, icon: Icon }) => (
               <div key={title} className="flex gap-4 border-b border-[#d0cabe] py-5">
@@ -167,7 +177,7 @@ function InHouseCare() {
 }
 
 function ValueAdd() {
-  const points = ['Interiorismo y puesta en valor', 'Remodelación y reparaciones', 'Jardinería y paisajismo', 'Mantención y coordinación de limpieza']
+  const points = ['Interiorismo y puesta en valor', 'Remodelación y reparaciones', 'Jardinería y paisajismo', 'Cámaras, mantención y limpieza']
   return (
     <section id="puesta-en-valor" className="overflow-hidden bg-[#fbfaf6] px-5 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
       <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-12 lg:items-center">

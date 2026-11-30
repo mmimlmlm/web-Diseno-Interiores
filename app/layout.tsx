@@ -3,8 +3,8 @@ import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://constructoradoma.cl'),
-  title: 'DOMA | Administración inmobiliaria en Concepción y Biobío',
-  description: 'Administramos propiedades en Concepción y la Región del Biobío. Compra, venta, arriendo tradicional y renta corta, con operación y mantención de equipo propio.',
+  title: 'Constructora DOMA | Gestión inmobiliaria en Concepción y Biobío',
+  description: 'Compra, venta y administración de arriendo tradicional y renta corta en Concepción y la Región del Biobío, con el respaldo de nuestro propio equipo de construcción y remodelación.',
   keywords: [
     'gestión inmobiliaria Concepción',
     'administración de propiedades Biobío',
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
   openGraph: {
     title: 'DOMA | Administración inmobiliaria en Concepción y Biobío',
-    description: 'Gestión de compra, venta, arriendo tradicional y renta corta en Concepción y la Región del Biobío, con respaldo de equipo propio.',
+    description: 'Compra, venta y gestión de arriendo tradicional y renta corta en Concepción y el Biobío. Filtro de arrendatarios, contratos, cobros puntuales y liquidaciones transparentes, con respaldo constructivo propio.',
     url: 'https://constructoradoma.cl',
     siteName: 'Constructora DOMA',
     locale: 'es_CL',
