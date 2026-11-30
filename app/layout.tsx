@@ -3,8 +3,8 @@ import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://constructoradoma.cl'),
-  title: 'Constructora DOMA | Gestión inmobiliaria integral en Concepción y Biobío',
-  description: 'Maximiza el retorno de tu propiedad con DOMA: compra, venta, arriendo tradicional y renta corta, con gestión integral y respaldo propio de construcción y mantención en Concepción y la Región del Biobío.',
+  title: 'DOMA | Administración inmobiliaria en Concepción y Biobío',
+  description: 'Administramos propiedades en Concepción y la Región del Biobío. Compra, venta, arriendo tradicional y renta corta, con operación y mantención de equipo propio.',
   keywords: [
     'gestión inmobiliaria Concepción',
     'administración de propiedades Biobío',
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   publisher: 'Constructora DOMA',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Constructora DOMA | Tu propiedad, su mejor retorno',
-    description: 'Gestión integral de compra, venta, arriendo tradicional y renta corta en Concepción y la Región del Biobío. Tu inmueble protegido, valorizado y mantenido por nuestro propio equipo.',
+    title: 'DOMA | Administración inmobiliaria en Concepción y Biobío',
+    description: 'Gestión de compra, venta, arriendo tradicional y renta corta en Concepción y la Región del Biobío, con respaldo de equipo propio.',
     url: 'https://constructoradoma.cl',
     siteName: 'Constructora DOMA',
     locale: 'es_CL',
@@ -36,5 +36,5 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
 }
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, maximumScale: 1, themeColor: '#f4f2ed' }
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#f4f1e9' }
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="es"><body>{children}</body></html> }
