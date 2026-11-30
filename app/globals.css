@@ -2,13 +2,23 @@
 @import 'tailwindcss';
 
 :root {
-  --ivory: #f4f1e9;
-  --paper: #fbfaf6;
-  --pine: #22352f;
-  --ink: #1d302b;
-  --sage: #69756a;
+  color-scheme: light;
+  --background: #fbfaf6;
+  --foreground: #1d302b;
+  --surface: #f4f1e9;
+  --primary: #22352f;
+  --primary-foreground: #f4f1e9;
+  --accent: #d6b78f;
+  --muted-foreground: #69756a;
+  --border: #ded9cf;
+  --doma-forest: #172b24;
+  --ivory: var(--surface);
+  --paper: var(--background);
+  --pine: var(--primary);
+  --ink: var(--foreground);
+  --sage: var(--muted-foreground);
   --bronze: #bd8958;
-  --sand: #d6b78f;
+  --sand: var(--accent);
 }
 
 * { box-sizing: border-box; }

@@ -47,27 +47,30 @@ const capabilities = [
 
 function Hero() {
   return (
-    <section id="inicio" className="overflow-hidden bg-[#f4f1e9]">
-      <div className="mx-auto grid max-w-[1440px] lg:min-h-[min(790px,calc(100svh-76px))] lg:grid-cols-[.92fr_1.08fr]">
-        <div className="flex flex-col justify-center px-5 pb-12 pt-16 sm:px-8 sm:pb-16 sm:pt-20 lg:px-12 lg:py-20 xl:px-20">
-          <p className="mb-7 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[.22em] text-[#69756a] sm:text-[11px]"><span className="size-2 rounded-full bg-[#bd8958]" /> Gestión inmobiliaria · Concepción y Biobío</p>
-          <h1 className="max-w-[760px] font-display text-[clamp(3.25rem,6.4vw,6.1rem)] font-medium leading-[.97] tracking-[-.065em] text-[#1d302b]">Tu propiedad, <span className="font-normal italic text-[#8b735b]">en buenas manos.</span></h1>
-          <p className="mt-7 max-w-[560px] text-[15px] leading-7 text-[#59645c] sm:text-base sm:leading-8">Compra, venta y arriendo tradicional o temporal. Nos ocupamos de la operación y del cuidado de tu inmueble con equipo propio en la Región del Biobío.</p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a href={whatsapp} target="_blank" rel="noreferrer" className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-[#22352f] px-7 text-xs font-medium uppercase tracking-[.13em] text-[#f4f1e9] transition-colors hover:bg-[#344b42]">Quiero gestionar mi propiedad <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
-            <a href="#servicios" className="inline-flex min-h-12 items-center justify-center gap-2 px-4 text-xs font-medium uppercase tracking-[.13em] text-[#35463d] transition-colors hover:text-[#bd8958]">Conoce cómo <ArrowDownRight size={15} /></a>
-          </div>
-          <div className="mt-12 flex items-center gap-3 border-t border-[#dcd6ca] pt-5 text-xs leading-5 text-[#72766e]"><MapPin size={15} className="shrink-0 text-[#bd8958]" /><span>Atención local en Concepción y toda la Región del Biobío</span></div>
+    <section id="inicio" className="relative isolate min-h-[calc(100svh-76px)] overflow-hidden bg-[var(--doma-forest)] text-white">
+      <Image src="/images/doma-hero-living.png" alt="Visualización arquitectónica 3D de una casa contemporánea, luminosa y rodeada de vegetación nativa del Biobío" fill priority sizes="100vw" className="object-cover object-[58%_center]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#10231e]/95 via-[#10231e]/45 to-[#10231e]/10" />
+      <div className="relative mx-auto flex min-h-[calc(100svh-76px)] max-w-[1600px] flex-col justify-between px-5 pb-8 pt-7 sm:px-8 sm:pb-12 sm:pt-9 lg:px-14 lg:pb-16 lg:pt-12">
+        <div className="flex items-center justify-between gap-3">
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#10231e]/25 px-3.5 py-2 text-[9px] font-semibold uppercase tracking-[.17em] text-white/90 backdrop-blur-md sm:text-[10px]">
+            <MapPin size={12} className="text-[#e5bd8e]" /> Concepción · Región del Biobío
+          </p>
+          <span className="hidden text-[9px] font-medium uppercase tracking-[.2em] text-white/70 sm:block">Gestión inmobiliaria integral</span>
         </div>
 
-        <div className="relative min-h-[400px] overflow-hidden bg-[#d6d1c6] sm:min-h-[520px] lg:min-h-full">
-          <Image src="/images/doma-hero-3d.png" alt="Visualización arquitectónica 3D de una casa contemporánea integrada al paisaje del Biobío" fill priority sizes="(max-width: 1023px) 100vw, 52vw" className="object-cover object-center" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#162720]/55 via-transparent to-[#162720]/5" />
-          <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 sm:bottom-8 sm:left-8 sm:right-8">
-            <div className="max-w-xs text-white"><p className="text-[10px] uppercase tracking-[.2em] text-white/70">Una sola operación</p><p className="mt-2 font-display text-xl leading-tight sm:text-2xl">Cuidado, gestión y respaldo.</p></div>
-            <a href="#proceso" aria-label="Conoce cómo funciona el servicio" className="flex size-12 shrink-0 items-center justify-center rounded-full border border-white/60 text-white transition-colors hover:bg-white hover:text-[#22352f]"><ArrowDownRight size={19} /></a>
+        <div className="max-w-5xl pb-1 sm:pb-2">
+          <p className="mb-4 text-[10px] font-semibold uppercase tracking-[.22em] text-[#e5bd8e] sm:mb-5 sm:text-[11px]">Tu propiedad merece más que administración</p>
+          <h1 className="max-w-5xl font-display text-[clamp(3rem,8.5vw,7.6rem)] font-medium leading-[.9] tracking-[-.07em] text-white">
+            Tu propiedad,
+            <span className="mt-1 block font-normal italic text-[#e5bd8e]">en buenas manos.</span>
+          </h1>
+          <div className="mt-5 flex flex-col gap-5 sm:mt-7 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+            <p className="max-w-[430px] text-[13px] leading-6 text-white/85 sm:text-[15px] sm:leading-7">Compra, arriendo y cuidado del inmueble, con un equipo local que se hace cargo de todo.</p>
+            <div className="flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center">
+              <a href={whatsapp} target="_blank" rel="noreferrer" className="group inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full bg-[#f4f1e9] px-6 text-[10px] font-semibold uppercase tracking-[.12em] text-[#1d302b] shadow-[0_8px_30px_rgba(0,0,0,.16)] transition-all hover:-translate-y-0.5 hover:bg-white sm:px-7">Hablemos de tu propiedad <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
+              <a href="#servicios" className="inline-flex min-h-11 items-center justify-center gap-2 text-[10px] font-semibold uppercase tracking-[.14em] text-white/90 transition-colors hover:text-[#e5bd8e]">Explorar servicios <ArrowDownRight size={14} /></a>
+            </div>
           </div>
-          <div className="absolute right-5 top-5 rounded-full border border-white/40 bg-[#f4f1e9]/90 px-4 py-2 text-[9px] font-semibold uppercase tracking-[.16em] text-[#263b32] backdrop-blur sm:right-8 sm:top-8">Equipo propio · Biobío</div>
         </div>
       </div>
     </section>
