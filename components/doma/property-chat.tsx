@@ -13,7 +13,7 @@ export function PropertyChat() {
   const [input, setInput] = useState('')
   const [conversationId, setConversationId] = useState<string | null>(null)
   const [messages, setMessages] = useState<Message[]>([
-    { role: 'assistant', content: 'Hola, somos DOMA. ¿Quieres comprar, vender o generar renta con una propiedad en Concepción o el Biobío? Cuéntanos qué necesitas.' },
+    { role: 'assistant', content: 'Hola, somos DOMA. ¿Quieres vender, arrendar o poner en renta corta una propiedad en Concepción o el Biobío? Cuéntanos qué necesitas.' },
   ])
   const [loading, setLoading] = useState(false)
 
@@ -58,26 +58,55 @@ export function PropertyChat() {
     <div className="fixed bottom-5 right-5 z-50 md:bottom-7 md:right-7">
       <AnimatePresence>
         {open && (
-          <motion.section initial={{ opacity: 0, y: 18, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 18, scale: .96 }} className="mb-3 flex w-[calc(100vw-2.5rem)] max-w-[360px] flex-col overflow-hidden rounded-[24px] border border-white/10 bg-[#1d302b] text-[#f4f1e9] shadow-[0_24px_80px_rgba(17,31,25,.3)]" aria-label="Chat de DOMA">
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-              <div><p className="font-display text-lg">Conversemos</p><p className="mt-1 text-[10px] uppercase tracking-[.16em] text-[#d4aa7c]">Asistente DOMA</p></div>
-              <button onClick={() => setOpen(false)} aria-label="Cerrar chat" className="flex size-10 items-center justify-center rounded-full border border-white/15"><X size={16} /></button>
+          <motion.section
+            initial={{ opacity: 0, y: 18, scale: .96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 18, scale: .96 }}
+            className="mb-3 flex w-[calc(100vw-2.5rem)] max-w-[360px] flex-col overflow-hidden rounded-3xl border border-border bg-surface text-foreground shadow-[0_24px_80px_rgba(0,0,0,.5)]"
+            aria-label="Chat de DOMA"
+          >
+            <div className="flex items-center justify-between border-b border-border px-5 py-4">
+              <div>
+                <p className="font-serif text-xl">Conversemos</p>
+                <p className="mt-1 text-[10px] uppercase tracking-[.16em] text-gold">Asistente DOMA</p>
+              </div>
+              <button onClick={() => setOpen(false)} aria-label="Cerrar chat" className="flex size-10 items-center justify-center rounded-full border border-border transition-colors duration-700 hover:border-gold">
+                <X size={16} aria-hidden="true" />
+              </button>
             </div>
             <div className="flex max-h-[300px] flex-col gap-3 overflow-y-auto px-4 py-4">
               {messages.map((message, index) => (
-                <div key={`${message.role}-${index}`} className={`max-w-[88%] rounded-2xl px-3 py-2.5 text-sm leading-5 ${message.role === 'user' ? 'self-end bg-[#d6b78f] text-[#1d302b]' : 'bg-white/10 text-[#f4f1e9]'}`}>{message.content}</div>
+                <div key={`${message.role}-${index}`} className={`max-w-[88%] rounded-2xl px-3 py-2.5 text-sm leading-5 ${message.role === 'user' ? 'self-end bg-gold text-background' : 'bg-foreground/10 text-foreground'}`}>
+                  {message.content}
+                </div>
               ))}
-              {loading && <div className="flex items-center gap-2 text-xs text-[#d6b78f]"><Loader2 className="animate-spin" size={14} /> Pensando</div>}
+              {loading && <div className="flex items-center gap-2 text-xs text-gold"><Loader2 className="animate-spin" size={14} aria-hidden="true" /> Pensando</div>}
             </div>
-            <form onSubmit={submit} className="flex gap-2 border-t border-white/10 p-3">
+            <form onSubmit={submit} className="flex gap-2 border-t border-border p-3">
               <label htmlFor="doma-chat-input" className="sr-only">Escribe tu pregunta</label>
-              <input id="doma-chat-input" value={input} onChange={(event) => setInput(event.target.value)} maxLength={4000} placeholder="Escribe tu pregunta..." className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-base text-white outline-none placeholder:text-white/45 focus:border-[#d6b78f]" />
-              <button type="submit" aria-label="Enviar pregunta" disabled={loading || !input.trim()} className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#d6b78f] text-[#1d302b] disabled:opacity-40"><Send size={16} /></button>
+              <input
+                id="doma-chat-input"
+                value={input}
+                onChange={(event) => setInput(event.target.value)}
+                maxLength={4000}
+                placeholder="Escribe tu pregunta..."
+                className="min-w-0 flex-1 rounded-xl border border-border bg-background px-3 py-3 text-base text-foreground outline-none placeholder:text-muted focus:border-gold"
+              />
+              <button type="submit" aria-label="Enviar pregunta" disabled={loading || !input.trim()} className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gold text-background transition-opacity duration-700 disabled:opacity-40">
+                <Send size={16} aria-hidden="true" />
+              </button>
             </form>
           </motion.section>
         )}
       </AnimatePresence>
-      <button onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={open ? 'Cerrar asistente DOMA' : 'Abrir asistente DOMA'} className="ml-auto flex size-14 items-center justify-center rounded-full bg-[#bd8958] text-[#1d302b] shadow-[0_12px_35px_rgba(17,31,25,.28)] transition-transform hover:scale-105"><MessageCircle size={22} /></button>
+      <button
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        aria-label={open ? 'Cerrar asistente DOMA' : 'Abrir asistente DOMA'}
+        className="ml-auto flex size-14 items-center justify-center rounded-full bg-gold text-background shadow-[0_12px_35px_rgba(0,0,0,.45)] transition-transform duration-700 hover:scale-105"
+      >
+        <MessageCircle size={22} aria-hidden="true" />
+      </button>
     </div>
   )
 }

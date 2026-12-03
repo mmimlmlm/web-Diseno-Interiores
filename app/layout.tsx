@@ -1,5 +1,20 @@
 import type { Metadata, Viewport } from 'next'
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
+
+const displayFont = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-display',
+  display: 'swap',
+})
+
+const bodyFont = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-body',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://constructoradoma.cl'),
@@ -37,5 +52,17 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
 }
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#f4f1e9' }
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="es"><body>{children}</body></html> }
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#0f0f0f',
+}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="es" className={`${displayFont.variable} ${bodyFont.variable} bg-background`}>
+      <body className="font-sans antialiased">{children}</body>
+    </html>
+  )
+}
