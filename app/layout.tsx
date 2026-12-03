@@ -1,54 +1,85 @@
 import type { Metadata, Viewport } from 'next'
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
+import { StructuredData } from '../components/doma/structured-data'
+
+const displayFont = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-display',
+  display: 'swap',
+})
+
+const bodyFont = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  variable: '--font-body',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://constructoradoma.cl'),
-  title: 'Constructora DOMA | Construcción, remodelaciones y paisajismo en Concepción',
-  description: 'Constructora DOMA ejecuta proyectos de construcción, remodelación, diseño, jardinería, paisajismo e instalación de cámaras en Concepción y San Pedro de la Paz.',
+  title: 'DOMA | Gestión inmobiliaria e interiorismo en Concepción y Biobío',
+  description: 'Home staging, revoques finos, terminaciones superficiales y gestión de venta, arriendo tradicional y renta corta en Concepción y la Región del Biobío.',
   keywords: [
-    'constructora en Concepción',
-    'constructora en San Pedro de la Paz',
-    'empresa constructora San Pedro de la Paz',
-    'arquitectura en San Pedro de la Paz',
-    'remodelaciones en San Pedro de la Paz',
-    'diseño de interiores San Pedro de la Paz',
-    'paisajismo San Pedro de la Paz',
-    'arquitectura en Concepción',
-    'diseño de interiores en Concepción',
-    'diseño de espacios Concepción',
-    'remodelaciones en Concepción',
-    'empresa de remodelaciones Concepción',
-    'paisajismo en Concepción',
-    'jardinería en Concepción',
-    'diseño de jardines Concepción',
-    'terminaciones de construcción Concepción',
-    'diseño de espacios Concepción',
-    'instalación de cámaras Concepción',
-    'cámaras de seguridad Concepción',
-    'remodelación de casas en Concepción',
-    'interiorismo en Concepción Chile',
-    'decoración de interiores Concepción',
-    'diseño de ambientes Concepción',
-    'arquitectura interior Concepción',
-    'proyectos de remodelación Biobío',
-    'constructora en Concepción',
-    'construcción de casas en Concepción',
-    'jardinería San Pedro de la Paz',
-    'instalación de cámaras San Pedro de la Paz',
+    'gestión inmobiliaria Concepción',
+    'interiorismo Concepción',
+    'home staging Concepción',
+    'home staging Biobío',
+    'revoques finos Concepción',
+    'estucos Concepción',
+    'terminaciones superficiales Concepción',
+    'puesta en valor de propiedades Concepción',
+    'venta de propiedades Concepción',
+    'arriendo tradicional Concepción',
+    'administración de arriendos Biobío',
+    'renta corta Concepción',
+    'alojamiento temporal Biobío',
+    'Airbnb Concepción',
+    'Booking Concepción',
+    'gestión inmobiliaria Región del Biobío',
   ],
-  authors: [{ name: 'Constructora DOMA' }],
-  creator: 'Constructora DOMA',
-  publisher: 'Constructora DOMA',
+  authors: [{ name: 'DOMA' }],
+  creator: 'DOMA',
+  publisher: 'DOMA',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Constructora DOMA | Construcción, terminaciones y diseño en Concepción y San Pedro de la Paz',
-    description: 'Construcción, remodelaciones, diseño, jardinería, paisajismo e instalación de cámaras en Concepción, San Pedro de la Paz y la Región del Biobío.',
+    title: 'DOMA | Gestión inmobiliaria e interiorismo en Concepción',
+    description: 'Home staging, revoques finos y terminaciones para vender o arrendar con mejor presentación, con gestión de arriendo y renta corta en Concepción y el Biobío.',
     url: 'https://constructoradoma.cl',
-    siteName: 'Constructora DOMA',
+    siteName: 'DOMA',
     locale: 'es_CL',
     type: 'website',
+    images: [
+      {
+        url: '/images/doma-interior-hero.png',
+        alt: 'Living luminoso de una propiedad preparada por DOMA para vender o arrendar',
+      },
+    ],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'DOMA | Gestión inmobiliaria e interiorismo en Concepción',
+    description: 'Home staging, revoques finos y gestión de arriendo y renta corta en Concepción y el Biobío.',
+    images: ['/images/doma-interior-hero.png'],
+  },
+  icons: { icon: '/images/doma-logo.jpeg', apple: '/images/doma-logo.jpeg' },
   robots: { index: true, follow: true },
 }
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, maximumScale: 1, themeColor: '#f4f2ed' }
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) { return <html lang="es"><body>{children}</body></html> }
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#0f0f0f',
+}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="es" className={`${displayFont.variable} ${bodyFont.variable} bg-background`}>
+      <body className="font-sans antialiased">
+        <StructuredData />
+        {children}
+      </body>
+    </html>
+  )
+}
