@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
+import { StructuredData } from '../components/doma/structured-data'
 
 const displayFont = Cormorant_Garamond({
   subsets: ['latin'],
@@ -49,7 +50,20 @@ export const metadata: Metadata = {
     siteName: 'DOMA',
     locale: 'es_CL',
     type: 'website',
+    images: [
+      {
+        url: '/images/doma-interior-hero.png',
+        alt: 'Living luminoso de una propiedad preparada por DOMA para vender o arrendar',
+      },
+    ],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'DOMA | Gestión inmobiliaria e interiorismo en Concepción',
+    description: 'Home staging, revoques finos y gestión de arriendo y renta corta en Concepción y el Biobío.',
+    images: ['/images/doma-interior-hero.png'],
+  },
+  icons: { icon: '/images/doma-logo.jpeg', apple: '/images/doma-logo.jpeg' },
   robots: { index: true, follow: true },
 }
 
@@ -62,7 +76,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es" className={`${displayFont.variable} ${bodyFont.variable} bg-background`}>
-      <body className="font-sans antialiased">{children}</body>
+      <body className="font-sans antialiased">
+        <StructuredData />
+        {children}
+      </body>
     </html>
   )
 }
