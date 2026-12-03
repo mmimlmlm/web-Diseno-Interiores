@@ -17,13 +17,13 @@ export function SiteHeader() {
   return (
     <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 text-foreground sm:px-8 lg:px-12">
       <div className="mx-auto max-w-[1280px]">
-        <div className="flex h-16 items-center justify-between rounded-full border border-foreground/10 bg-background/70 px-4 shadow-lg shadow-black/30 backdrop-blur-xl sm:px-6">
+        <div className="flex h-18 items-center justify-between rounded-full border border-foreground/10 bg-background/70 px-4 shadow-lg shadow-black/30 backdrop-blur-xl sm:px-6">
           <a href="#inicio" aria-label="DOMA, inicio" className="flex items-center gap-3">
-            <span className="relative size-10 overflow-hidden rounded-full ring-1 ring-gold/60">
-              <Image src="/images/doma-logo.jpeg" alt="" fill sizes="40px" className="object-cover" />
+            <span className="relative size-14 overflow-hidden rounded-full ring-2 ring-gold/70">
+              <Image src="/images/doma-logo.jpeg" alt="" fill sizes="56px" className="object-cover" />
             </span>
             <span className="leading-none">
-              <span className="block font-serif text-2xl font-semibold tracking-[.2em]">DOMA</span>
+              <span className="block font-serif text-2xl font-semibold tracking-[.2em] sm:text-3xl">DOMA</span>
               <span className="mt-1 hidden text-[9px] font-medium uppercase tracking-[.18em] text-muted sm:block">Gestión · Interiorismo</span>
             </span>
           </a>

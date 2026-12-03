@@ -9,6 +9,7 @@
   --gold: #c5a059;
   --walnut: #a67b5b;
   --border: #2b2823;
+  --success: #7fb58a;
 }
 
 @theme inline {
@@ -19,6 +20,7 @@
   --color-gold: var(--gold);
   --color-walnut: var(--walnut);
   --color-border: var(--border);
+  --color-success: var(--success);
   --font-serif: var(--font-display);
   --font-sans: var(--font-body);
 }

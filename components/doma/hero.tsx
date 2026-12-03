@@ -53,6 +53,14 @@ export function Hero() {
 
       <div className="relative mx-auto flex w-full max-w-[1280px] flex-col gap-8 px-5 pb-12 pt-40 sm:px-8 lg:px-12 lg:pb-16">
         <div className="max-w-2xl">
+          <Image
+            src="/images/doma-logo.jpeg"
+            alt="Logo DOMA"
+            width={112}
+            height={112}
+            sizes="(min-width: 640px) 112px, 88px"
+            className="mb-6 size-22 rounded-full object-cover ring-2 ring-gold/70 shadow-[0_18px_50px_rgba(0,0,0,.45)] sm:size-28"
+          />
           <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.2em] text-gold">
             Concepción · Biobío · Gestión inmobiliaria
           </p>
