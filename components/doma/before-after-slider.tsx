@@ -8,7 +8,7 @@ function BeforeAfterSlider() {
   const [position, setPosition] = useState(50)
 
   return (
-    <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-border bg-surface sm:aspect-[16/10]">
+    <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-foreground/10 bg-surface transition-colors duration-700 hover:border-gold/60 sm:aspect-[16/10]">
       <Image
         src="/images/doma-despues.png"
         alt="Living renovado con revoque fino, piso de roble y luz cálida"
@@ -57,10 +57,10 @@ export function BeforeAfterSection() {
         <div className="lg:col-span-4">
           <p className="text-[11px] font-semibold uppercase tracking-[.2em] text-gold">Antes y después</p>
           <h2 id="antes-despues-titulo" className="mt-5 font-serif text-[clamp(2.4rem,4.4vw,4.2rem)] leading-[1.02] text-foreground">
-            De espacio vacío a <span className="italic text-gold">lugar para rentabilizar.</span>
+            De espacio vacío a <span className="italic text-gold">lugar listo para Booking o venta.</span>
           </h2>
           <p className="mt-6 max-w-md text-sm leading-7 text-muted">
-            Desliza para comparar un living antes y después de una intervención rápida: muros renovados, piso cuidado, luz cálida y ambientación.
+            Desliza para comparar un living antes y después de una intervención rápida: estucos finos, luz cálida, madera y detalles dorados.
           </p>
           <p className="mt-6 max-w-md text-xs leading-6 text-muted">
             Imágenes referenciales generadas para ilustrar el proceso. No corresponden a proyectos ejecutados por DOMA.

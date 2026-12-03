@@ -37,7 +37,7 @@ export function Services() {
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {services.map((service) => (
-            <article key={service.title} className="flex flex-col overflow-hidden rounded-3xl border border-gold/35 bg-surface transition-all duration-700 hover:border-gold">
+            <article key={service.title} className="flex flex-col overflow-hidden rounded-3xl border border-foreground/10 bg-surface transition-all duration-700 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_0_40px_-18px_var(--gold)]">
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image src={service.image} alt={service.alt} fill sizes="(max-width: 767px) 100vw, 33vw" className="doma-ken-burns object-cover" />
               </div>
