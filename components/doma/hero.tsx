@@ -59,7 +59,7 @@ export function Hero() {
             width={112}
             height={112}
             sizes="(min-width: 640px) 112px, 88px"
-            className="mb-6 size-22 rounded-full object-cover ring-2 ring-gold/70 shadow-[0_18px_50px_rgba(0,0,0,.45)] sm:size-28"
+            className="mb-5 size-16 rounded-full object-cover ring-2 ring-gold/70 shadow-[0_18px_50px_rgba(0,0,0,.45)] sm:mb-6 sm:size-28"
           />
           <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.2em] text-gold">
             Concepción · Biobío · Gestión inmobiliaria
