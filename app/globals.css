@@ -29,6 +29,13 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'DM 
 :focus-visible { outline: 2px solid var(--bronze); outline-offset: 4px; }
 img { display: block; }
 
+.doma-slow-drift { animation: doma-slow-drift 32s ease-in-out infinite alternate; will-change: transform; }
+@keyframes doma-slow-drift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.09) translate3d(-1%, -0.6%, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .doma-slow-drift { animation: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
